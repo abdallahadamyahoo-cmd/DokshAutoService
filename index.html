@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" dir="ltr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DOKSH AUTO SERVICE | BMW, MINI & Rolls-Royce Specialists</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -31,15 +31,16 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#services">Services</a>
-        <a href="#parts-accessories">Spare Parts</a>
-        <a href="#parts-accessories">Accessories</a>
-        <a href="#showcase">Gallery &amp; Reviews</a>
-        <a href="#booking">Book Appointment</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#parts-accessories" data-i18n="nav_parts">Spare Parts</a>
+        <a href="#parts-accessories" data-i18n="nav_accessories">Accessories</a>
+        <a href="#showcase" data-i18n="nav_gallery">Gallery &amp; Reviews</a>
+        <a href="#booking" data-i18n="nav_booking">Book Appointment</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="tel:01128289796" class="btn btn-outline-neon">01128289796</a>
+        <button type="button" class="btn btn-lang" id="langToggle" aria-label="Switch Language">عربي</button>
+        <a href="tel:01128289796" class="btn btn-outline-neon nav-phone">01128289796</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
           <span></span>
           <span></span>
@@ -59,36 +60,36 @@
             <span class="s-navy"></span>
             <span class="s-red"></span>
           </div>
-          <span>BMW &bull; MINI &bull; ROLLS-ROYCE</span>
+          <span data-i18n="hero_badge">BMW &bull; MINI &bull; ROLLS-ROYCE</span>
         </div>
 
-        <h1 class="hero-title">
+        <h1 class="hero-title" data-i18n-html="hero_title">
           PRECISION. <span class="text-gradient-metallic">PERFORMANCE.</span> <span class="text-neon-accent">CARE.</span>
         </h1>
 
-        <p class="hero-description">
+        <p class="hero-description" data-i18n="hero_desc">
           Specialized engineering, dealer-level diagnostics, OEM spare parts, and M-Performance accessories tailored exclusively for Bavarian and British luxury machines.
         </p>
 
         <div class="hero-cta">
-          <a href="#booking" class="btn btn-primary-neon">Book Appointment</a>
-          <a href="#parts-accessories" class="btn btn-glass">Parts &amp; Accessories</a>
+          <a href="#booking" class="btn btn-primary-neon" data-i18n="hero_cta_primary">Book Appointment</a>
+          <a href="#parts-accessories" class="btn btn-glass" data-i18n="hero_cta_secondary">Parts &amp; Accessories</a>
         </div>
 
         <div class="hero-metrics">
           <div class="metric-item">
             <span class="metric-value">ISTA+</span>
-            <span class="metric-label">Factory Diagnostics</span>
+            <span class="metric-label" data-i18n="metric_1">Factory Diagnostics</span>
           </div>
           <div class="metric-divider"></div>
           <div class="metric-item">
             <span class="metric-value">OEM</span>
-            <span class="metric-label">Genuine Spare Parts</span>
+            <span class="metric-label" data-i18n="metric_2">Genuine Spare Parts</span>
           </div>
           <div class="metric-divider"></div>
           <div class="metric-item">
             <span class="metric-value">M-SPEC</span>
-            <span class="metric-label">Performance Styling</span>
+            <span class="metric-label" data-i18n="metric_3">Performance Styling</span>
           </div>
         </div>
       </div>
@@ -106,8 +107,8 @@
   <section class="services section-padding" id="services">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">CORE CAPABILITIES</span>
-        <h2 class="section-title">ENGINEERED FOR <span class="text-gradient-metallic">EXCELLENCE</span></h2>
+        <span class="section-tag" data-i18n="services_tag">CORE CAPABILITIES</span>
+        <h2 class="section-title" data-i18n-html="services_title">ENGINEERED FOR <span class="text-gradient-metallic">EXCELLENCE</span></h2>
       </div>
 
       <div class="services-grid">
@@ -119,8 +120,8 @@
               <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
             </svg>
           </div>
-          <h3>Diagnostics &amp; Coding</h3>
-          <p>Dealer-level fault tracing, module programming, ECU flashing, and custom feature activation using factory protocols.</p>
+          <h3 data-i18n="srv_1_title">Diagnostics &amp; Coding</h3>
+          <p data-i18n="srv_1_desc">Dealer-level fault tracing, module programming, ECU flashing, and custom feature activation using factory protocols.</p>
           <span class="card-index">01</span>
         </article>
 
@@ -130,8 +131,8 @@
               <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
             </svg>
           </div>
-          <h3>Engine Building</h3>
-          <p>Complete bottom-end rebuilds, timing chain overhauls, forged internals, and precision blueprinting for N-series, B-series, and S-series powerplants.</p>
+          <h3 data-i18n="srv_2_title">Engine Building</h3>
+          <p data-i18n="srv_2_desc">Complete bottom-end rebuilds, timing chain overhauls, forged internals, and precision blueprinting for N-series, B-series, and S-series powerplants.</p>
           <span class="card-index">02</span>
         </article>
 
@@ -142,8 +143,8 @@
               <path d="M3.34 19a10 10 0 1 1 17.32 0" />
             </svg>
           </div>
-          <h3>Performance Tuning</h3>
-          <p>Stage 1, 2 &amp; 3 calibrations, transmission TCU tuning, exhaust fabrication, and suspension geometry setup for street and track.</p>
+          <h3 data-i18n="srv_3_title">Performance Tuning</h3>
+          <p data-i18n="srv_3_desc">Stage 1, 2 &amp; 3 calibrations, transmission TCU tuning, exhaust fabrication, and suspension geometry setup for street and track.</p>
           <span class="card-index">03</span>
         </article>
 
@@ -154,8 +155,8 @@
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
           </div>
-          <h3>Repairs &amp; Maintenance</h3>
-          <p>Scheduled preventative servicing, brake systems, cooling upgrades, and suspension restoration adhering strictly to torque specifications.</p>
+          <h3 data-i18n="srv_4_title">Repairs &amp; Maintenance</h3>
+          <p data-i18n="srv_4_desc">Scheduled preventative servicing, brake systems, cooling upgrades, and suspension restoration adhering strictly to torque specifications.</p>
           <span class="card-index">04</span>
         </article>
       </div>
@@ -166,41 +167,41 @@
   <section class="parts-section section-padding" id="parts-accessories">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">SUPPLY &amp; STYLING DIVISION</span>
-        <h2 class="section-title">SPARE PARTS &amp; <span class="text-neon-accent">ACCESSORIES</span></h2>
+        <span class="section-tag" data-i18n="parts_tag">SUPPLY &amp; STYLING DIVISION</span>
+        <h2 class="section-title" data-i18n-html="parts_title">SPARE PARTS &amp; <span class="text-neon-accent">ACCESSORIES</span></h2>
       </div>
 
       <div class="dual-division-grid">
         <!-- Spare Parts Card -->
         <div class="division-card reveal" data-accent="cyan">
           <div class="division-header">
-            <span class="division-badge cyan">DIVISION 01</span>
-            <h3>OEM &amp; Genuine Spare Parts</h3>
+            <span class="division-badge cyan" data-i18n="div_1_badge">DIVISION 01</span>
+            <h3 data-i18n="div_1_title">OEM &amp; Genuine Spare Parts</h3>
           </div>
-          <p>Direct sourcing and immediate availability of original mechanical, electrical, and suspension components for all BMW, MINI, and Rolls-Royce chassis.</p>
+          <p data-i18n="div_1_desc">Direct sourcing and immediate availability of original mechanical, electrical, and suspension components for all BMW, MINI, and Rolls-Royce chassis.</p>
           <ul class="division-list">
-            <li>Original Engine &amp; Drivetrain Components</li>
-            <li>Electronic Control Modules &amp; Sensors</li>
-            <li>Brake Rotors, Pads &amp; Adaptive Suspension Parts</li>
-            <li>Cooling Systems &amp; Turbocharger Assemblies</li>
+            <li data-i18n="div_1_li_1">Original Engine &amp; Drivetrain Components</li>
+            <li data-i18n="div_1_li_2">Electronic Control Modules &amp; Sensors</li>
+            <li data-i18n="div_1_li_3">Brake Rotors, Pads &amp; Adaptive Suspension Parts</li>
+            <li data-i18n="div_1_li_4">Cooling Systems &amp; Turbocharger Assemblies</li>
           </ul>
-          <a href="#booking" class="btn btn-outline-neon division-btn" data-preset="Spare Parts Inquiry">Request Part Availability</a>
+          <a href="#booking" class="btn btn-outline-neon division-btn" data-preset="Spare Parts Inquiry" data-i18n="div_1_btn">Request Part Availability</a>
         </div>
 
         <!-- Accessories Card -->
         <div class="division-card reveal" data-accent="red">
           <div class="division-header">
-            <span class="division-badge red">DIVISION 02</span>
-            <h3>M-Performance &amp; Accessories</h3>
+            <span class="division-badge red" data-i18n="div_2_badge">DIVISION 02</span>
+            <h3 data-i18n="div_2_title">M-Performance &amp; Accessories</h3>
           </div>
-          <p>Aesthetic and aerodynamic upgrades engineered to elevate street presence, cabin ergonomics, and exterior carbon styling.</p>
+          <p data-i18n="div_2_desc">Aesthetic and aerodynamic upgrades engineered to elevate street presence, cabin ergonomics, and exterior carbon styling.</p>
           <ul class="division-list">
-            <li>Dry Carbon Fiber Lip Kits, Diffusers &amp; Spoilers</li>
-            <li>M-Sport Steering Wheels &amp; Interior Trim</li>
-            <li>LCI Headlight &amp; Taillight Retrofits</li>
-            <li>Performance Exhaust Tips &amp; Forged Wheels</li>
+            <li data-i18n="div_2_li_1">Dry Carbon Fiber Lip Kits, Diffusers &amp; Spoilers</li>
+            <li data-i18n="div_2_li_2">M-Sport Steering Wheels &amp; Interior Trim</li>
+            <li data-i18n="div_2_li_3">LCI Headlight &amp; Taillight Retrofits</li>
+            <li data-i18n="div_2_li_4">Performance Exhaust Tips &amp; Forged Wheels</li>
           </ul>
-          <a href="#booking" class="btn btn-primary-neon division-btn" data-preset="Accessories Inquiry">Order Accessories</a>
+          <a href="#booking" class="btn btn-primary-neon division-btn" data-preset="Accessories Inquiry" data-i18n="div_2_btn">Order Accessories</a>
         </div>
       </div>
     </div>
@@ -210,27 +211,27 @@
   <section class="showcase section-padding" id="showcase">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">TRACK RECORD</span>
-        <h2 class="section-title">WORKSHOP <span class="text-gradient-metallic">GALLERY &amp; REVIEWS</span></h2>
+        <span class="section-tag" data-i18n="showcase_tag">TRACK RECORD</span>
+        <h2 class="section-title" data-i18n-html="showcase_title">WORKSHOP <span class="text-gradient-metallic">GALLERY &amp; REVIEWS</span></h2>
       </div>
 
       <div class="showcase-grid reveal">
         <div class="media-slot">
-          <span class="slot-tag">SLOT 01</span>
-          <h3>PROJECT MEDIA</h3>
-          <p>Reserved for workshop builds, dyno runs, and engine bay photography.</p>
+          <span class="slot-tag" data-i18n="slot_1_tag">SLOT 01</span>
+          <h3 data-i18n="slot_1_title">PROJECT MEDIA</h3>
+          <p data-i18n="slot_1_desc">Reserved for workshop builds, dyno runs, and engine bay photography.</p>
         </div>
 
         <div class="media-slot">
-          <span class="slot-tag">SLOT 02</span>
-          <h3>CLIENT FEEDBACK</h3>
-          <p>Reserved for verified owner reviews and performance delivery highlights.</p>
+          <span class="slot-tag" data-i18n="slot_2_tag">SLOT 02</span>
+          <h3 data-i18n="slot_2_title">CLIENT FEEDBACK</h3>
+          <p data-i18n="slot_2_desc">Reserved for verified owner reviews and performance delivery highlights.</p>
         </div>
 
         <div class="media-slot">
-          <span class="slot-tag">SLOT 03</span>
-          <h3>DIAGNOSTIC LOGS</h3>
-          <p>Reserved for before-and-after calibration results and custom coding setups.</p>
+          <span class="slot-tag" data-i18n="slot_3_tag">SLOT 03</span>
+          <h3 data-i18n="slot_3_title">DIAGNOSTIC LOGS</h3>
+          <p data-i18n="slot_3_desc">Reserved for before-and-after calibration results and custom coding setups.</p>
         </div>
       </div>
     </div>
@@ -240,12 +241,12 @@
   <section class="booking section-padding" id="booking">
     <div class="container booking-grid">
       <div class="booking-info reveal">
-        <span class="section-tag">APPOINTMENT SCHEDULER</span>
-        <h2 class="section-title">BOOK YOUR <span class="text-neon-accent">BAY</span></h2>
-        <p class="booking-desc">Select your preferred date and time slot. Instant WhatsApp confirmation tickets are generated automatically upon submission.</p>
+        <span class="section-tag" data-i18n="booking_tag">APPOINTMENT SCHEDULER</span>
+        <h2 class="section-title" data-i18n-html="booking_title">BOOK YOUR <span class="text-neon-accent">BAY</span></h2>
+        <p class="booking-desc" data-i18n="booking_desc">Select your preferred date and time slot. Instant WhatsApp confirmation tickets are generated automatically upon submission.</p>
 
         <div class="contact-card">
-          <span class="contact-label">DIRECT WORKSHOP HOTLINE</span>
+          <span class="contact-label" data-i18n="hotline_label">DIRECT WORKSHOP HOTLINE</span>
           <a href="tel:01128289796" class="contact-phone">01128289796</a>
           <div class="m-stripes-small mt-1">
             <span class="s-cyan"></span>
@@ -259,40 +260,40 @@
         <form class="booking-form" id="bookingForm">
           <div class="form-row">
             <div class="form-group">
-              <label for="ownerName">Full Name</label>
+              <label for="ownerName" data-i18n="lbl_name">Full Name</label>
               <input type="text" id="ownerName" required />
             </div>
             <div class="form-group">
-              <label for="ownerPhone">Client WhatsApp Number</label>
+              <label for="ownerPhone" data-i18n="lbl_phone">Client WhatsApp Number</label>
               <input type="tel" id="ownerPhone" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="carModel">Vehicle Chassis / Model</label>
+              <label for="carModel" data-i18n="lbl_car">Vehicle Chassis / Model</label>
               <input type="text" id="carModel" required />
             </div>
             <div class="form-group">
-              <label for="serviceType">Required Division</label>
+              <label for="serviceType" data-i18n="lbl_service">Required Division</label>
               <select id="serviceType" required>
-                <option value="Diagnostics & Coding">Diagnostics &amp; Coding</option>
-                <option value="Engine Building">Engine Building</option>
-                <option value="Performance Tuning">Performance Tuning</option>
-                <option value="Repairs & Maintenance">Repairs &amp; Maintenance</option>
-                <option value="Spare Parts Inquiry">Spare Parts Inquiry</option>
-                <option value="Accessories Inquiry">Accessories Inquiry</option>
+                <option value="Diagnostics & Coding" data-i18n="opt_srv_1">Diagnostics &amp; Coding</option>
+                <option value="Engine Building" data-i18n="opt_srv_2">Engine Building</option>
+                <option value="Performance Tuning" data-i18n="opt_srv_3">Performance Tuning</option>
+                <option value="Repairs & Maintenance" data-i18n="opt_srv_4">Repairs &amp; Maintenance</option>
+                <option value="Spare Parts Inquiry" data-i18n="opt_srv_5">Spare Parts Inquiry</option>
+                <option value="Accessories Inquiry" data-i18n="opt_srv_6">Accessories Inquiry</option>
               </select>
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="bookingDate">Preferred Date</label>
+              <label for="bookingDate" data-i18n="lbl_date">Preferred Date</label>
               <input type="date" id="bookingDate" required />
             </div>
             <div class="form-group">
-              <label for="bookingTime">Preferred Time Slot</label>
+              <label for="bookingTime" data-i18n="lbl_time">Preferred Time Slot</label>
               <select id="bookingTime" required>
                 <option value="11:00 AM">11:00 AM</option>
                 <option value="01:00 PM">01:00 PM</option>
@@ -305,24 +306,24 @@
           </div>
 
           <div class="form-group">
-            <label for="notes">Technical Notes or Part Details</label>
+            <label for="notes" data-i18n="lbl_notes">Technical Notes or Part Details</label>
             <textarea id="notes" rows="3"></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary-neon btn-full">Confirm Appointment &amp; Send WhatsApp</button>
+          <button type="submit" class="btn btn-primary-neon btn-full" data-i18n="btn_submit">Confirm Appointment &amp; Send WhatsApp</button>
           <p class="form-feedback" id="formFeedback"></p>
         </form>
 
-        <!-- Automated WhatsApp Dispatch Ticket (Appears after booking) -->
+        <!-- Automated WhatsApp Dispatch Ticket -->
         <div class="dispatch-ticket" id="dispatchTicket" hidden>
           <div class="ticket-header">
             <span class="ticket-id" id="ticketId">REF #DK-0000</span>
-            <span class="ticket-status">WHATSAPP DISPATCH READY</span>
+            <span class="ticket-status" data-i18n="ticket_status">WHATSAPP DISPATCH READY</span>
           </div>
           <p class="ticket-summary" id="ticketSummary"></p>
           <div class="ticket-actions">
-            <a href="#" target="_blank" rel="noopener" class="btn btn-primary-neon btn-full" id="sendToWorkshopBtn">Send Booking to Workshop WhatsApp</a>
-            <a href="#" target="_blank" rel="noopener" class="btn btn-outline-neon btn-full" id="sendToClientBtn">Send Automated Confirmation to Client WhatsApp</a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-primary-neon btn-full" id="sendToWorkshopBtn" data-i18n="btn_wa_workshop">Send Booking to Workshop WhatsApp</a>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-outline-neon btn-full" id="sendToClientBtn" data-i18n="btn_wa_client">Send Automated Confirmation to Client WhatsApp</a>
           </div>
         </div>
       </div>
@@ -334,11 +335,11 @@
     <div class="container footer-content">
       <div class="footer-brand">
         <span class="brand-title">DOKSH</span>
-        <span class="footer-tagline">PRECISION. PERFORMANCE. CARE.</span>
+        <span class="footer-tagline" data-i18n="footer_tagline">PRECISION. PERFORMANCE. CARE.</span>
       </div>
       <div class="footer-meta">
         <span>BMW &bull; MINI &bull; ROLLS-ROYCE</span>
-        <span>&copy; <span id="year"></span> Doksh Auto Service. All Rights Reserved.</span>
+        <span data-i18n-html="footer_copy">&copy; <span id="year"></span> Doksh Auto Service. All Rights Reserved.</span>
       </div>
     </div>
   </footer>
