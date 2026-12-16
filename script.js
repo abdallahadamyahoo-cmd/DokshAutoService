@@ -1,8 +1,18 @@
+document.documentElement.classList.add("js-ready");
+
 document.addEventListener("DOMContentLoaded", () => {
   // Set Current Year
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
+  }
+
+  // Restrict Date Picker to Today or Future
+  const bookingDateInput = document.getElementById("bookingDate");
+  if (bookingDateInput) {
+    const today = new Date().toISOString().split("T")[0];
+    bookingDateInput.setAttribute("min", today);
+    bookingDateInput.value = today;
   }
 
   // Sticky Navbar Effect
@@ -15,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Mobile Menu Toggle
+  // Mobile Menu Toggle (3 Stripes)
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
@@ -31,6 +41,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Auto-Select Division when clicking Spare Parts / Accessories buttons
+  const serviceSelect = document.getElementById("serviceType");
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (serviceSelect) {
+        serviceSelect.value = btn.getAttribute("data-preset");
+      }
+    });
+  });
+
   // Scroll Reveal Observer
   const revealElements = document.querySelectorAll(".reveal");
   const revealObserver = new IntersectionObserver(
@@ -42,41 +62,83 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
 
   revealElements.forEach((el) => revealObserver.observe(el));
 
-  // Booking Form Submission Handler
+  // Normalize Egyptian Phone Numbers for WhatsApp API
+  function formatWhatsAppNumber(rawPhone) {
+    let digits = rawPhone.replace(/\D/g, "");
+    if (digits.startsWith("01") && digits.length === 11) {
+      return "2" + digits;
+    }
+    if (digits.startsWith("00")) {
+      return digits.slice(2);
+    }
+    return digits;
+  }
+
+  // Booking Form & Automated WhatsApp Dispatch Handler
   const bookingForm = document.getElementById("bookingForm");
   const formFeedback = document.getElementById("formFeedback");
+  const dispatchTicket = document.getElementById("dispatchTicket");
+  const ticketIdEl = document.getElementById("ticketId");
+  const ticketSummaryEl = document.getElementById("ticketSummary");
+  const sendToWorkshopBtn = document.getElementById("sendToWorkshopBtn");
+  const sendToClientBtn = document.getElementById("sendToClientBtn");
 
   if (bookingForm) {
     bookingForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
       const name = document.getElementById("ownerName").value.trim();
-      const phone = document.getElementById("ownerPhone").value.trim();
+      const rawPhone = document.getElementById("ownerPhone").value.trim();
       const model = document.getElementById("carModel").value.trim();
       const service = document.getElementById("serviceType").value;
+      const date = document.getElementById("bookingDate").value;
+      const time = document.getElementById("bookingTime").value;
       const notes = document.getElementById("notes").value.trim();
 
-      const message = encodeURIComponent(
-        `Doksh Auto Service Booking Request\n` +
-        `Name: ${name}\n` +
-        `Phone: ${phone}\n` +
+      const refCode = "DK-" + Math.floor(1000 + Math.random() * 9000);
+      const workshopPhone = "201128289796";
+      const clientWhatsApp = formatWhatsAppNumber(rawPhone);
+
+      // Message sent to Workshop
+      const workshopMsg = encodeURIComponent(
+        `DOKSH AUTO SERVICE - NEW APPOINTMENT [${refCode}]\n` +
+        `Client: ${name}\n` +
+        `Phone: ${rawPhone}\n` +
         `Vehicle: ${model}\n` +
-        `Service: ${service}\n` +
-        `Notes: ${notes || "N/A"}`
+        `Division: ${service}\n` +
+        `Date & Time: ${date} at ${time}\n` +
+        `Notes: ${notes || "None"}`
       );
 
-      formFeedback.textContent = "Redirecting to workshop dispatch...";
+      // Automated Confirmation Message formatted for the Client
+      const clientConfirmationMsg = encodeURIComponent(
+        `DOKSH AUTO SERVICE | APPOINTMENT CONFIRMED\n` +
+        `Reference: ${refCode}\n\n` +
+        `Hello ${name},\n` +
+        `Your bay reservation for your ${model} (${service}) is scheduled for ${date} at ${time}.\n\n` +
+        `Location & Inquiries: 01128289796\n` +
+        `Precision. Performance. Care.`
+      );
+
+      const workshopUrl = `https://wa.me/${workshopPhone}?text=${workshopMsg}`;
+      const clientUrl = `https://wa.me/${clientWhatsApp}?text=${clientConfirmationMsg}`;
+
+      ticketIdEl.textContent = `REF #${refCode}`;
+      ticketSummaryEl.textContent = `Appointment logged for ${name} (${model}) — ${service} on ${date} at ${time}.`;
+      sendToWorkshopBtn.href = workshopUrl;
+      sendToClientBtn.href = clientUrl;
+
+      dispatchTicket.hidden = false;
+      formFeedback.textContent = "Appointment generated. Launching WhatsApp dispatch...";
 
       setTimeout(() => {
-        window.open(`https://wa.me/201128289796?text=${message}`, "_blank");
-        bookingForm.reset();
-        formFeedback.textContent = "Request prepared. Complete dispatch via WhatsApp.";
-      }, 600);
+        window.open(workshopUrl, "_blank");
+      }, 500);
     });
   }
 });
