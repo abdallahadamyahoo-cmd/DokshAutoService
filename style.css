@@ -21,6 +21,7 @@
   --metallic-gradient: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
   --font-display: 'Chakra Petch', sans-serif;
   --font-body: 'Inter', sans-serif;
+  --font-arabic: 'Cairo', sans-serif;
 }
 
 * {
@@ -40,6 +41,30 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+}
+
+/* Arabic RTL Typography Overrides */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+html[dir="rtl"] .hero-title,
+html[dir="rtl"] .section-title,
+html[dir="rtl"] .division-header h3,
+html[dir="rtl"] .service-card h3,
+html[dir="rtl"] .media-slot h3,
+html[dir="rtl"] .btn {
+  font-family: var(--font-arabic);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .brand-title,
+html[dir="rtl"] .contact-phone,
+html[dir="rtl"] .metric-value,
+html[dir="rtl"] .card-index,
+html[dir="rtl"] .ticket-id {
+  font-family: var(--font-display);
 }
 
 /* Ambient Background Effects */
@@ -141,6 +166,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .brand {
@@ -148,6 +174,7 @@ body {
   align-items: center;
   gap: 14px;
   text-decoration: none;
+  direction: ltr;
 }
 
 .brand-text {
@@ -176,15 +203,14 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 28px;
+  gap: 26px;
 }
 
 .nav-links a {
   color: var(--text-silver);
   text-decoration: none;
   font-size: 0.88rem;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+  font-weight: 600;
   transition: color 0.25s ease;
 }
 
@@ -195,7 +221,27 @@ body {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+}
+
+/* Language Toggle Button */
+.btn-lang {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-pure);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-lang:hover {
+  border-color: var(--neon-red);
+  color: var(--neon-red);
+  box-shadow: var(--glow-red);
 }
 
 /* Buttons */
@@ -232,7 +278,7 @@ body {
   background: transparent;
   border-color: var(--neon-cyan);
   color: var(--neon-cyan);
-  padding: 9px 18px;
+  padding: 8px 16px;
 }
 
 .btn-outline-neon:hover {
@@ -293,12 +339,16 @@ body {
   margin-bottom: 24px;
 }
 
+html[dir="rtl"] .hero-badge {
+  letter-spacing: 0.5px;
+}
+
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
-  font-weight: 700;
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  font-weight: 800;
   font-style: italic;
-  line-height: 1.08;
+  line-height: 1.15;
   letter-spacing: 1px;
   margin-bottom: 24px;
 }
@@ -353,10 +403,14 @@ body {
 }
 
 .metric-label {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+html[dir="rtl"] .metric-label {
+  letter-spacing: 0;
 }
 
 .metric-divider {
@@ -378,6 +432,12 @@ body {
   letter-spacing: 2.5px;
   color: var(--neon-cyan);
   margin-bottom: 10px;
+}
+
+html[dir="rtl"] .section-tag {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  font-size: 0.88rem;
 }
 
 .section-title {
@@ -449,7 +509,7 @@ body {
 .card-index {
   position: absolute;
   top: 24px;
-  right: 24px;
+  inset-inline-end: 24px;
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
@@ -496,6 +556,11 @@ body {
   margin-bottom: 14px;
 }
 
+html[dir="rtl"] .division-badge {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
 .division-badge.cyan {
   background: rgba(0, 180, 255, 0.12);
   color: var(--neon-cyan);
@@ -533,15 +598,15 @@ body {
 
 .division-list li {
   position: relative;
-  padding-left: 18px;
-  font-size: 0.9rem;
+  padding-inline-start: 18px;
+  font-size: 0.92rem;
   color: var(--text-pure);
 }
 
 .division-list li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 9px;
   width: 7px;
   height: 7px;
@@ -597,6 +662,11 @@ body {
   margin-bottom: 10px;
 }
 
+html[dir="rtl"] .slot-tag {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
 .media-slot h3 {
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -633,10 +703,14 @@ body {
 
 .contact-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   letter-spacing: 2px;
   color: var(--text-muted);
   margin-bottom: 8px;
+}
+
+html[dir="rtl"] .contact-label {
+  letter-spacing: 0;
 }
 
 .contact-phone {
@@ -647,6 +721,8 @@ body {
   text-decoration: none;
   letter-spacing: 1px;
   transition: color 0.25s ease;
+  direction: ltr;
+  display: inline-block;
 }
 
 .contact-phone:hover {
@@ -677,10 +753,9 @@ body {
 
 .form-group label {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--text-silver);
   margin-bottom: 8px;
-  letter-spacing: 0.5px;
 }
 
 .form-group input,
@@ -692,7 +767,7 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
   color: var(--text-pure);
-  font-family: var(--font-body);
+  font-family: inherit;
   font-size: 0.95rem;
   color-scheme: dark;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -737,13 +812,18 @@ body {
   font-weight: 700;
   font-size: 1.1rem;
   color: var(--neon-cyan);
+  direction: ltr;
 }
 
 .ticket-status {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 1.5px;
   color: var(--neon-red);
   font-weight: 700;
+}
+
+html[dir="rtl"] .ticket-status {
+  letter-spacing: 0;
 }
 
 .ticket-summary {
@@ -781,9 +861,13 @@ body {
 }
 
 .footer-tagline {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   letter-spacing: 2px;
   color: var(--text-muted);
+}
+
+html[dir="rtl"] .footer-tagline {
+  letter-spacing: 0;
 }
 
 .footer-meta {
@@ -853,6 +937,10 @@ html.js-ready .reveal.active {
 
   .menu-toggle {
     display: flex;
+  }
+
+  .nav-phone {
+    display: none;
   }
 
   .form-row {
