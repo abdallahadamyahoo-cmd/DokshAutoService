@@ -32,15 +32,28 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#services" data-i18n="nav_services">Services</a>
-        <a href="#parts-accessories" data-i18n="nav_parts">Spare Parts</a>
-        <a href="#parts-accessories" data-i18n="nav_accessories">Accessories</a>
+        <a href="#store" data-filter-link="parts" data-i18n="nav_parts">Spare Parts</a>
+        <a href="#store" data-filter-link="accessories" data-i18n="nav_accessories">Accessories</a>
         <a href="#showcase" data-i18n="nav_gallery">Gallery &amp; Reviews</a>
         <a href="#booking" data-i18n="nav_booking">Book Appointment</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-lang" id="langToggle" aria-label="Switch Language">عربي</button>
+        <!-- Cart Button -->
+        <button type="button" class="icon-btn cart-trigger" id="cartTrigger" aria-label="Open Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- Compact Theme Language Button (EN / ع) -->
+        <button type="button" class="lang-pill" id="langToggle" aria-label="Switch Language">ع</button>
+
         <a href="tel:01128289796" class="btn btn-outline-neon nav-phone">01128289796</a>
+
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
           <span></span>
           <span></span>
@@ -49,6 +62,31 @@
       </div>
     </div>
   </header>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3 data-i18n="cart_title">ORDER CART</h3>
+      <button type="button" class="cart-close" id="cartClose">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty" data-i18n="cart_empty">Your cart is currently empty.</p>
+    </div>
+
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-total-row">
+        <span data-i18n="cart_total">TOTAL</span>
+        <span class="cart-total-val" id="cartTotalVal">0 EGP</span>
+      </div>
+      <div class="cart-client-inputs">
+        <input type="text" id="cartClientName" data-i18n-placeholder="ph_cart_name" placeholder="Your Name" />
+        <input type="text" id="cartClientCar" data-i18n-placeholder="ph_cart_car" placeholder="Car Chassis / Model" />
+      </div>
+      <button type="button" class="btn btn-primary-neon btn-full" id="checkoutWhatsAppBtn" data-i18n="cart_checkout">Checkout via WhatsApp</button>
+    </div>
+  </aside>
 
   <!-- Centered Hero Section -->
   <section class="hero">
@@ -73,7 +111,7 @@
 
         <div class="hero-cta">
           <a href="#booking" class="btn btn-primary-neon" data-i18n="hero_cta_primary">Book Appointment</a>
-          <a href="#parts-accessories" class="btn btn-glass" data-i18n="hero_cta_secondary">Parts &amp; Accessories</a>
+          <a href="#store" class="btn btn-glass" data-i18n="hero_cta_secondary">Parts &amp; Accessories Store</a>
         </div>
 
         <div class="hero-metrics">
@@ -163,47 +201,24 @@
     </div>
   </section>
 
-  <!-- Spare Parts & Accessories Section -->
-  <section class="parts-section section-padding" id="parts-accessories">
+  <!-- E-Commerce Store: Spare Parts & Accessories -->
+  <section class="store-section section-padding" id="store">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag" data-i18n="parts_tag">SUPPLY &amp; STYLING DIVISION</span>
-        <h2 class="section-title" data-i18n-html="parts_title">SPARE PARTS &amp; <span class="text-neon-accent">ACCESSORIES</span></h2>
-      </div>
-
-      <div class="dual-division-grid">
-        <!-- Spare Parts Card -->
-        <div class="division-card reveal" data-accent="cyan">
-          <div class="division-header">
-            <span class="division-badge cyan" data-i18n="div_1_badge">DIVISION 01</span>
-            <h3 data-i18n="div_1_title">OEM &amp; Genuine Spare Parts</h3>
-          </div>
-          <p data-i18n="div_1_desc">Direct sourcing and immediate availability of original mechanical, electrical, and suspension components for all BMW, MINI, and Rolls-Royce chassis.</p>
-          <ul class="division-list">
-            <li data-i18n="div_1_li_1">Original Engine &amp; Drivetrain Components</li>
-            <li data-i18n="div_1_li_2">Electronic Control Modules &amp; Sensors</li>
-            <li data-i18n="div_1_li_3">Brake Rotors, Pads &amp; Adaptive Suspension Parts</li>
-            <li data-i18n="div_1_li_4">Cooling Systems &amp; Turbocharger Assemblies</li>
-          </ul>
-          <a href="#booking" class="btn btn-outline-neon division-btn" data-preset="Spare Parts Inquiry" data-i18n="div_1_btn">Request Part Availability</a>
+      <div class="store-top reveal">
+        <div class="section-header mb-0">
+          <span class="section-tag" data-i18n="store_tag">DOKSH ONLINE STORE</span>
+          <h2 class="section-title" data-i18n-html="store_title">PARTS &amp; <span class="text-neon-accent">ACCESSORIES</span></h2>
         </div>
 
-        <!-- Accessories Card -->
-        <div class="division-card reveal" data-accent="red">
-          <div class="division-header">
-            <span class="division-badge red" data-i18n="div_2_badge">DIVISION 02</span>
-            <h3 data-i18n="div_2_title">M-Performance &amp; Accessories</h3>
-          </div>
-          <p data-i18n="div_2_desc">Aesthetic and aerodynamic upgrades engineered to elevate street presence, cabin ergonomics, and exterior carbon styling.</p>
-          <ul class="division-list">
-            <li data-i18n="div_2_li_1">Dry Carbon Fiber Lip Kits, Diffusers &amp; Spoilers</li>
-            <li data-i18n="div_2_li_2">M-Sport Steering Wheels &amp; Interior Trim</li>
-            <li data-i18n="div_2_li_3">LCI Headlight &amp; Taillight Retrofits</li>
-            <li data-i18n="div_2_li_4">Performance Exhaust Tips &amp; Forged Wheels</li>
-          </ul>
-          <a href="#booking" class="btn btn-primary-neon division-btn" data-preset="Accessories Inquiry" data-i18n="div_2_btn">Order Accessories</a>
+        <div class="store-filters" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">All Items</button>
+          <button type="button" class="filter-btn" data-filter="parts" data-i18n="filter_parts">Spare Parts</button>
+          <button type="button" class="filter-btn" data-filter="accessories" data-i18n="filter_accessories">Accessories</button>
         </div>
       </div>
+
+      <!-- Product Cards Grid (Rendered dynamically via JS) -->
+      <div class="products-grid reveal" id="productsGrid"></div>
     </div>
   </section>
 
@@ -275,14 +290,12 @@
               <input type="text" id="carModel" required />
             </div>
             <div class="form-group">
-              <label for="serviceType" data-i18n="lbl_service">Required Division</label>
+              <label for="serviceType" data-i18n="lbl_service">Required Service</label>
               <select id="serviceType" required>
                 <option value="Diagnostics & Coding" data-i18n="opt_srv_1">Diagnostics &amp; Coding</option>
                 <option value="Engine Building" data-i18n="opt_srv_2">Engine Building</option>
                 <option value="Performance Tuning" data-i18n="opt_srv_3">Performance Tuning</option>
                 <option value="Repairs & Maintenance" data-i18n="opt_srv_4">Repairs &amp; Maintenance</option>
-                <option value="Spare Parts Inquiry" data-i18n="opt_srv_5">Spare Parts Inquiry</option>
-                <option value="Accessories Inquiry" data-i18n="opt_srv_6">Accessories Inquiry</option>
               </select>
             </div>
           </div>
@@ -306,7 +319,7 @@
           </div>
 
           <div class="form-group">
-            <label for="notes" data-i18n="lbl_notes">Technical Notes or Part Details</label>
+            <label for="notes" data-i18n="lbl_notes">Technical Notes</label>
             <textarea id="notes" rows="3"></textarea>
           </div>
 
