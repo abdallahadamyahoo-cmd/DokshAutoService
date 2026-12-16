@@ -2,7 +2,7 @@ document.documentElement.classList.add("js-ready");
 
 const translations = {
   en: {
-    lang_btn: "عربي",
+    lang_btn: "ع",
     nav_services: "Services",
     nav_parts: "Spare Parts",
     nav_accessories: "Accessories",
@@ -12,7 +12,7 @@ const translations = {
     hero_title: 'PRECISION. <span class="text-gradient-metallic">PERFORMANCE.</span> <span class="text-neon-accent">CARE.</span>',
     hero_desc: "Specialized engineering, dealer-level diagnostics, OEM spare parts, and M-Performance accessories tailored exclusively for Bavarian and British luxury machines.",
     hero_cta_primary: "Book Appointment",
-    hero_cta_secondary: "Parts & Accessories",
+    hero_cta_secondary: "Parts & Accessories Store",
     metric_1: "Factory Diagnostics",
     metric_2: "Genuine Spare Parts",
     metric_3: "Performance Styling",
@@ -26,24 +26,20 @@ const translations = {
     srv_3_desc: "Stage 1, 2 & 3 calibrations, transmission TCU tuning, exhaust fabrication, and suspension geometry setup for street and track.",
     srv_4_title: "Repairs & Maintenance",
     srv_4_desc: "Scheduled preventative servicing, brake systems, cooling upgrades, and suspension restoration adhering strictly to torque specifications.",
-    parts_tag: "SUPPLY & STYLING DIVISION",
-    parts_title: 'SPARE PARTS & <span class="text-neon-accent">ACCESSORIES</span>',
-    div_1_badge: "DIVISION 01",
-    div_1_title: "OEM & Genuine Spare Parts",
-    div_1_desc: "Direct sourcing and immediate availability of original mechanical, electrical, and suspension components for all BMW, MINI, and Rolls-Royce chassis.",
-    div_1_li_1: "Original Engine & Drivetrain Components",
-    div_1_li_2: "Electronic Control Modules & Sensors",
-    div_1_li_3: "Brake Rotors, Pads & Adaptive Suspension Parts",
-    div_1_li_4: "Cooling Systems & Turbocharger Assemblies",
-    div_1_btn: "Request Part Availability",
-    div_2_badge: "DIVISION 02",
-    div_2_title: "M-Performance & Accessories",
-    div_2_desc: "Aesthetic and aerodynamic upgrades engineered to elevate street presence, cabin ergonomics, and exterior carbon styling.",
-    div_2_li_1: "Dry Carbon Fiber Lip Kits, Diffusers & Spoilers",
-    div_2_li_2: "M-Sport Steering Wheels & Interior Trim",
-    div_2_li_3: "LCI Headlight & Taillight Retrofits",
-    div_2_li_4: "Performance Exhaust Tips & Forged Wheels",
-    div_2_btn: "Order Accessories",
+    store_tag: "DOKSH ONLINE STORE",
+    store_title: 'PARTS & <span class="text-neon-accent">ACCESSORIES</span>',
+    filter_all: "All Items",
+    filter_parts: "Spare Parts",
+    filter_accessories: "Accessories",
+    cat_parts: "Spare Part",
+    cat_accessories: "Accessory",
+    add_to_cart: "Add to Cart",
+    cart_title: "ORDER CART",
+    cart_empty: "Your cart is currently empty.",
+    cart_total: "TOTAL",
+    cart_checkout: "Checkout via WhatsApp",
+    ph_cart_name: "Your Full Name",
+    ph_cart_car: "Vehicle Chassis / Model",
     showcase_tag: "TRACK RECORD",
     showcase_title: 'WORKSHOP <span class="text-gradient-metallic">GALLERY & REVIEWS</span>',
     slot_1_tag: "SLOT 01",
@@ -62,16 +58,14 @@ const translations = {
     lbl_name: "Full Name",
     lbl_phone: "Client WhatsApp Number",
     lbl_car: "Vehicle Chassis / Model",
-    lbl_service: "Required Division",
+    lbl_service: "Required Service",
     opt_srv_1: "Diagnostics & Coding",
     opt_srv_2: "Engine Building",
     opt_srv_3: "Performance Tuning",
     opt_srv_4: "Repairs & Maintenance",
-    opt_srv_5: "Spare Parts Inquiry",
-    opt_srv_6: "Accessories Inquiry",
     lbl_date: "Preferred Date",
     lbl_time: "Preferred Time Slot",
-    lbl_notes: "Technical Notes or Part Details",
+    lbl_notes: "Technical Notes",
     btn_submit: "Confirm Appointment & Send WhatsApp",
     ticket_status: "WHATSAPP DISPATCH READY",
     btn_wa_workshop: "Send Booking to Workshop WhatsApp",
@@ -91,7 +85,7 @@ const translations = {
     hero_title: 'دقة هندسية. <span class="text-gradient-metallic">أداء رياضي.</span> <span class="text-neon-accent">عناية فائقة.</span>',
     hero_desc: "هندسة متخصصة، كشف أعطال بأجهزة الوكالة، قطع غيار أصلية، وتعديلات M-Performance مصممة خصيصاً لسيارات BMW و MINI و Rolls-Royce.",
     hero_cta_primary: "احجز موعدك الآن",
-    hero_cta_secondary: "قطع الغيار والإكسسوارات",
+    hero_cta_secondary: "متجر قطع الغيار والإكسسوارات",
     metric_1: "كشف وبرمجة ISTA+",
     metric_2: "قطع غيار أصلية OEM",
     metric_3: "تعديلات M-SPEC",
@@ -105,24 +99,20 @@ const translations = {
     srv_3_desc: "برمجة Stage 1 و 2 و 3، برمجة الفتيس TCU، تفصيل أنظمة العادم، وضبط زوايا التعليق للشارع والحلبات.",
     srv_4_title: "الصيانة الدورية والإصلاح",
     srv_4_desc: "صيانات دورية شاملة، أنظمة الفرامل، تطوير دورة التبريد، وتجديد العفشة بالالتزام التام بمواصفات العزم المعتمدة.",
-    parts_tag: "قسم التوريدات والتعديل الخارجي",
-    parts_title: 'قطع الغيار <span class="text-neon-accent">والإكسسوارات</span>',
-    div_1_badge: "القسم الأول",
-    div_1_title: "قطع غيار أصلية ومعتمدة OEM",
-    div_1_desc: "توفير فوري واستيراد مباشر لقطع الغيار الميكانيكية والكهربائية وأجزاء العفشة الأصلية لجميع موديلات BMW و MINI و Rolls-Royce.",
-    div_1_li_1: "مكونات المحرك ومنظومة نقل الحركة الأصلية",
-    div_1_li_2: "وحدات التحكم الإلكترونية والحساسات",
-    div_1_li_3: "طنابير وتيل الفرامل ومساعدين التعليق المتكيف",
-    div_1_li_4: "أنظمة التبريد ومجموعات التيربو",
-    div_1_btn: "استعلم عن توافر قطعة غيار",
-    div_2_badge: "القسم الثاني",
-    div_2_title: "إكسسوارات وتعديلات M-Performance",
-    div_2_desc: "تحديثات شكلية وإيروديناميكية تمنح سيارتك حضوراً هجومياً على الطريق ولمسات كاربون فايبر رياضية.",
-    div_2_li_1: "سبويلرات ودفيوزرات وكيت كاربون فايبر جاف",
-    div_2_li_2: "طارات M-Sport وتطعيمات المقصورة الداخلية",
-    div_2_li_3: "تحديثات فوانيس LCI أمامية وخلفية",
-    div_2_li_4: "مخارج عادم رياضية وجنوط Forged",
-    div_2_btn: "اطلب إكسسوارات سيارتك",
+    store_tag: "متجر دوكش أونلاين",
+    store_title: 'قطع الغيار <span class="text-neon-accent">والإكسسوارات</span>',
+    filter_all: "الكل",
+    filter_parts: "قطع الغيار",
+    filter_accessories: "الإكسسوارات",
+    cat_parts: "قطعة غيار",
+    cat_accessories: "إكسسوار",
+    add_to_cart: "أضف للسلة",
+    cart_title: "سلة المشتريات",
+    cart_empty: "سلة المشتريات فارغة حالياً.",
+    cart_total: "الإجمالي",
+    cart_checkout: "إتمام الطلب عبر واتساب",
+    ph_cart_name: "الاسم بالكامل",
+    ph_cart_car: "موديل السيارة / الشاسيه",
     showcase_tag: "سجل الإنجازات",
     showcase_title: 'معرض <span class="text-gradient-metallic">الشغل وآراء العملاء</span>',
     slot_1_tag: "مساحة 01",
@@ -141,16 +131,14 @@ const translations = {
     lbl_name: "الاسم بالكامل",
     lbl_phone: "رقم واتساب العميل",
     lbl_car: "موديل السيارة / الشاسيه",
-    lbl_service: "القسم المطلوب",
+    lbl_service: "الخدمة المطلوبة",
     opt_srv_1: "كشف الأعطال والبرمجة",
     opt_srv_2: "تعديل وتجديد المحركات",
     opt_srv_3: "تعديل الأداء والـ Tuning",
     opt_srv_4: "الصيانة الدورية والإصلاح",
-    opt_srv_5: "استفسار عن قطع غيار",
-    opt_srv_6: "طلب إكسسوارات وتعديلات",
     lbl_date: "التاريخ المفضل",
     lbl_time: "التوقيت المفضل",
-    lbl_notes: "ملاحظات فنية أو تفاصيل القطعة المطلوبة",
+    lbl_notes: "ملاحظات فنية",
     btn_submit: "تأكيد الحجز والإرسال عبر واتساب",
     ticket_status: "تذكرة الواتساب جاهزة",
     btn_wa_workshop: "إرسال تفاصيل الحجز إلى واتساب الورشة",
@@ -161,11 +149,260 @@ const translations = {
   }
 };
 
+// Store Catalog Data (Ready for real product images & prices)
+const storeCatalog = [
+  {
+    id: "DK-P01",
+    category: "parts",
+    sku: "OEM // B48-B58",
+    price: 4800,
+    title_en: "OEM Ignition Coil & Spark Plug Kit",
+    title_ar: "طقم مباين وبوجيهات أصلية",
+    desc_en: "Factory-spec high-output ignition set engineered for B48 and B58 turbocharged engines.",
+    desc_ar: "طقم إشعال أصلي عالي الكفاءة مخصص لمحركات التيربو فئات B48 و B58."
+  },
+  {
+    id: "DK-A01",
+    category: "accessories",
+    sku: "M-PERF // G20-F30",
+    price: 8500,
+    title_en: "Dry Carbon Fiber Front Lip Spoiler",
+    title_ar: "سبويلر أمامي كاربون فايبر جاف",
+    desc_en: "Autoclave-cured gloss carbon front splitter with OEM mounting points and UV protection.",
+    desc_ar: "سبويلر أمامي من الكاربون فايبر الأصلي بتصميم M-Performance وطلاء مقاوم للأشعة."
+  },
+  {
+    id: "DK-P02",
+    category: "parts",
+    sku: "OEM // M-SPORT",
+    price: 9200,
+    title_en: "M-Sport Ceramic Brake Pads Set",
+    title_ar: "طقم تيل فرامل سيراميك M-Sport",
+    desc_en: "Low-dust, high-friction front and rear brake pads designed for aggressive street driving.",
+    desc_ar: "تيل فرامل أمامي وخلفي عالي التحمل لأداء كبح فوري بدون أتربة."
+  },
+  {
+    id: "DK-A02",
+    category: "accessories",
+    sku: "M-SPEC // STEERING",
+    price: 14500,
+    title_en: "Alcantara M-Performance Steering Wheel",
+    title_ar: "طارة قيادة ألكانتارا M-Performance",
+    desc_en: "Flat-bottom racing profile wrapped in genuine Alcantara with tri-color M stitching.",
+    desc_ar: "طارة رياضية مكسوة بالكانتارا الأصلي مع تطريز ألوان M الثلاثية."
+  },
+  {
+    id: "DK-P03",
+    category: "parts",
+    sku: "OEM // ZF-8HP",
+    price: 6400,
+    title_en: "ZF 8-Speed Transmission Service Kit",
+    title_ar: "طقم صيانة فتيس ZF 8 سرعات",
+    desc_en: "Includes original ZF oil pan with integrated filter, drain plug, and 7 liters of LifeguardFluid 8.",
+    desc_ar: "يشمل كارتيرة الزيت الأصلية بالفلتر المدمج وطبة التفريغ وزيت ZF الأصلي."
+  },
+  {
+    id: "DK-A03",
+    category: "accessories",
+    sku: "M-PERF // EXHAUST",
+    price: 5200,
+    title_en: "Quad Carbon & Titanium Exhaust Tips",
+    title_ar: "مخارج عادم رباعية كاربون وتيتانيوم",
+    desc_en: "Clamp-on M-style dual-wall exhaust tips with laser-etched emblem and heat-resistant finish.",
+    desc_ar: "مخارج شكمان مزدوجة من التيتانيوم والكاربون فايبر مقاومة للحرارة العالية."
+  }
+];
+
 document.addEventListener("DOMContentLoaded", () => {
   let currentLang = localStorage.getItem("doksh_lang") || "en";
+  let activeFilter = "all";
+  let cart = [];
 
   const langToggleBtn = document.getElementById("langToggle");
+  const productsGrid = document.getElementById("productsGrid");
 
+  // Render Store Cards
+  function renderProducts() {
+    if (!productsGrid) return;
+    const filtered = activeFilter === "all"
+      ? storeCatalog
+      : storeCatalog.filter((item) => item.category === activeFilter);
+
+    productsGrid.innerHTML = filtered.map((item) => {
+      const title = currentLang === "ar" ? item.title_ar : item.title_en;
+      const desc = currentLang === "ar" ? item.desc_ar : item.desc_en;
+      const catLabel = item.category === "parts"
+        ? translations[currentLang].cat_parts
+        : translations[currentLang].cat_accessories;
+      const btnText = translations[currentLang].add_to_cart;
+
+      return `
+        <article class="product-card">
+          <div class="product-media">
+            <span class="product-cat-badge ${item.category}">${catLabel}</span>
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span class="product-sku">${item.sku}</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h3 class="product-title">${title}</h3>
+              <p class="product-desc">${desc}</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">${item.price.toLocaleString()} EGP</span>
+              <button type="button" class="btn-add-cart" data-add-id="${item.id}">${btnText}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  // Cart Drawer Logic
+  const cartDrawer = document.getElementById("cartDrawer");
+  const cartBackdrop = document.getElementById("cartBackdrop");
+  const cartTrigger = document.getElementById("cartTrigger");
+  const cartClose = document.getElementById("cartClose");
+  const cartItemsEl = document.getElementById("cartItems");
+  const cartFooterEl = document.getElementById("cartFooter");
+  const cartBadgeEl = document.getElementById("cartBadge");
+  const cartTotalValEl = document.getElementById("cartTotalVal");
+
+  function openCart() {
+    cartDrawer.classList.add("open");
+    cartBackdrop.classList.add("open");
+  }
+
+  function closeCart() {
+    cartDrawer.classList.remove("open");
+    cartBackdrop.classList.remove("open");
+  }
+
+  if (cartTrigger) cartTrigger.addEventListener("click", openCart);
+  if (cartClose) cartClose.addEventListener("click", closeCart);
+  if (cartBackdrop) cartBackdrop.addEventListener("click", closeCart);
+
+  function updateCartUI() {
+    const totalCount = cart.reduce((sum, entry) => sum + entry.qty, 0);
+    const totalPrice = cart.reduce((sum, entry) => sum + entry.qty * entry.product.price, 0);
+
+    if (cartBadgeEl) cartBadgeEl.textContent = totalCount;
+
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = `<p class="cart-empty">${translations[currentLang].cart_empty}</p>`;
+      cartFooterEl.hidden = true;
+      return;
+    }
+
+    cartFooterEl.hidden = false;
+    cartTotalValEl.textContent = `${totalPrice.toLocaleString()} EGP`;
+
+    cartItemsEl.innerHTML = cart.map((entry) => {
+      const title = currentLang === "ar" ? entry.product.title_ar : entry.product.title_en;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${title}</h4>
+            <span>${(entry.product.price * entry.qty).toLocaleString()} EGP</span>
+          </div>
+          <div class="cart-qty-controls">
+            <button type="button" class="qty-btn" data-qty-id="${entry.product.id}" data-delta="-1">-</button>
+            <span>${entry.qty}</span>
+            <button type="button" class="qty-btn" data-qty-id="${entry.product.id}" data-delta="1">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Add to Cart Event Delegation
+  if (productsGrid) {
+    productsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-id]");
+      if (!btn) return;
+      const prodId = btn.getAttribute("data-add-id");
+      const product = storeCatalog.find((p) => p.id === prodId);
+      if (!product) return;
+
+      const existing = cart.find((c) => c.product.id === prodId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ product, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    });
+  }
+
+  // Quantity Change in Cart
+  if (cartItemsEl) {
+    cartItemsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-qty-id]");
+      if (!btn) return;
+      const prodId = btn.getAttribute("data-qty-id");
+      const delta = parseInt(btn.getAttribute("data-delta"), 10);
+      const idx = cart.findIndex((c) => c.product.id === prodId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    });
+  }
+
+  // Checkout Cart via WhatsApp
+  const checkoutWhatsAppBtn = document.getElementById("checkoutWhatsAppBtn");
+  if (checkoutWhatsAppBtn) {
+    checkoutWhatsAppBtn.addEventListener("click", () => {
+      if (cart.length === 0) return;
+      const clientName = document.getElementById("cartClientName").value.trim() || "N/A";
+      const clientCar = document.getElementById("cartClientCar").value.trim() || "N/A";
+      const totalPrice = cart.reduce((sum, entry) => sum + entry.qty * entry.product.price, 0);
+
+      const lines = cart.map((entry) => {
+        const title = currentLang === "ar" ? entry.product.title_ar : entry.product.title_en;
+        return `- ${title} (${entry.product.sku}) x${entry.qty} = ${(entry.product.price * entry.qty).toLocaleString()} EGP`;
+      }).join("\n");
+
+      const msg = currentLang === "ar"
+        ? `DOKSH AUTO STORE - طلب شراء جديد\nالعميل: ${clientName}\nالسيارة: ${clientCar}\n\nالمنتجات:\n${lines}\n\nالإجمالي: ${totalPrice.toLocaleString()} EGP`
+        : `DOKSH AUTO STORE - NEW ORDER\nClient: ${clientName}\nVehicle: ${clientCar}\n\nItems:\n${lines}\n\nTotal: ${totalPrice.toLocaleString()} EGP`;
+
+      window.open(`https://wa.me/201128289796?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+  }
+
+  // Store Filter Buttons
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.getAttribute("data-filter");
+      renderProducts();
+    });
+  });
+
+  // Navbar Filter Shortcuts (Spare Parts / Accessories)
+  document.querySelectorAll("[data-filter-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetFilter = link.getAttribute("data-filter-link");
+      activeFilter = targetFilter;
+      filterBtns.forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-filter") === targetFilter);
+      });
+      renderProducts();
+    });
+  });
+
+  // Apply Language (EN / ع)
   function applyLanguage(lang) {
     currentLang = lang;
     localStorage.setItem("doksh_lang", lang);
@@ -191,19 +428,27 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (translations[lang][key]) {
+        el.setAttribute("placeholder", translations[lang][key]);
+      }
+    });
+
     const yearEl = document.getElementById("year");
     if (yearEl) {
       yearEl.textContent = new Date().getFullYear();
     }
+
+    renderProducts();
+    updateCartUI();
   }
 
-  // Initialize saved or default language
   applyLanguage(currentLang);
 
   if (langToggleBtn) {
     langToggleBtn.addEventListener("click", () => {
-      const nextLang = currentLang === "en" ? "ar" : "en";
-      applyLanguage(nextLang);
+      applyLanguage(currentLang === "en" ? "ar" : "en");
     });
   }
 
@@ -240,16 +485,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-
-  // Auto-Select Division when clicking Spare Parts / Accessories buttons
-  const serviceSelect = document.getElementById("serviceType");
-  document.querySelectorAll("[data-preset]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (serviceSelect) {
-        serviceSelect.value = btn.getAttribute("data-preset");
-      }
-    });
-  });
 
   // Scroll Reveal Observer
   const revealElements = document.querySelectorAll(".reveal");
@@ -314,7 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
           `العميل: ${name}\n` +
           `الهاتف: ${rawPhone}\n` +
           `السيارة: ${model}\n` +
-          `القسم: ${serviceText}\n` +
+          `الخدمة: ${serviceText}\n` +
           `الموعد: ${date} الساعة ${time}\n` +
           `ملاحظات: ${notes || "لا يوجد"}`
         );
@@ -335,7 +570,7 @@ document.addEventListener("DOMContentLoaded", () => {
           `Client: ${name}\n` +
           `Phone: ${rawPhone}\n` +
           `Vehicle: ${model}\n` +
-          `Division: ${serviceText}\n` +
+          `Service: ${serviceText}\n` +
           `Date & Time: ${date} at ${time}\n` +
           `Notes: ${notes || "None"}`
         );
